@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "flows": [
+    {
+      "id": "example-big-orders",
+      "rev": 1,
+      "name": "Example: big orders → Telegram and a sheet",
+      "folder": "Examples",
+      "enabled": false,
+      "source": {
+        "id": "source",
+        "type": "webhook",
+        "settings": { "sample": "{\n  \"customer\": \"Anna Smith\",\n  \"email\": \"anna@example.com\",\n  \"amount\": 1500,\n  \"product\": \"Kitchen\"\n}" },
+        "mapping": {}
+      },
+      "stages": [
+        {
+          "id": "s1",
+          "type": "filter",
+          "name": "Only orders over 1000",
+          "settings": { "match": "all", "conditions": [{ "field": "amount", "op": "gt", "value": "1000" }] },
+          "mapping": {}
+        }
+      ],
+      "destinations": [
+        {
+          "id": "d1",
+          "type": "notify",
+          "settings": {},
+          "mapping": { "title": "Big order: {{amount}}", "text": "{{customer}} ({{email}}) — {{product}}" }
+        },
+        {
+          "id": "d2",
+          "type": "sheets",
+          "settings": { "spreadsheetId": "", "sheet": "Orders" },
+          "mapping": { "A": "{{customer}}", "B": "{{email}}", "C": "{{product}}", "D": "{{amount}}" }
+        }
+      ],
+      "notifyOnError": true
+    }
+  ]
+}

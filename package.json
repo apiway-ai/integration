@@ -1,0 +1,41 @@
+{
+  "name": "integration",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/migrations.test.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.8",
+    "libphonenumber-js": "1.13.2",
+    "lucide-react": "1.48.0",
+    "next": "16.3.6",
+    "pg": "8.23.0",
+    "qrcode": "1.5.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "22.20.4",
+    "@types/pg": "8.23.1",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3"
+  },
+  "description": "Open-source automations between services: webhooks, Telegram, email, Google Sheets and any API, with tests, run history and 'Run again'.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "apiway": {
+    "template": "integration"
+  }
+}
